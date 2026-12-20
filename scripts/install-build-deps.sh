@@ -26,6 +26,8 @@ $APT_COMMAND install -y --no-install-recommends \
     automake \
     autotools-dev \
     build-essential \
+    cargo \
+    rustc \
     qt6-wayland-dev \
     qt6-svg-dev \
     qt6-multimedia-dev \

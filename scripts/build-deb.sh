@@ -35,6 +35,7 @@ cmake_args=(
 )
 if [ "$(dpkg-architecture -qDEB_HOST_ARCH)" = "amd64" ]; then
     cmake_args+=("-DCMAKE_CXX_FLAGS=-march=x86-64-v3")
+    export RUSTFLAGS="${RUSTFLAGS:+$RUSTFLAGS }-C target-cpu=x86-64-v3"
 fi
 
 # -- Compile Source
@@ -45,6 +46,10 @@ cmake --build "$cmake_dir" --parallel "$(nproc)"
 # -- Install source to DESTDIR.
 
 DESTDIR="$stage_dir" cmake --install "$cmake_dir"
+
+if [ -f "$source_dir/src/reader/LICENSE.md" ]; then
+    install -Dm644 "$source_dir/src/reader/LICENSE.md" "$stage_dir/usr/share/doc/fiery/Readability-LICENSE.md"
+fi
 
 # -- Create DEBIAN control file.
 
@@ -57,7 +62,7 @@ Priority: optional
 Architecture: ${TARGET_ARCH}
 Maintainer: uri_herrera@nxos.org
 Provides: fiery
-Depends: qml6-module-qtquick-controls,qml6-module-qtquick-layouts,libkf6i18n6,libkf6notifications6,libqt6core6t64,libqt6dbus6,libqt6network6,libqt6qml6,libqt6sql6,libqt6widgets6,kio-extras,libqt6pdf6,libqt6pdfquick6,libqt6pdfwidgets6,libqt6webenginecore6,libqt6webenginecore6-bin,libqt6webenginequick6,libqt6webenginewidgets6,mauikit-accounts (>= 4.0.5),mauikit (>= 4.0.5),mauikit-filebrowsing (>= 4.0.5),qml6-module-qtcore,qml6-module-qtquick-effects,qml6-module-qtquick-pdf,qml6-module-qtwebengine,qml6-module-qtwebengine-controlsdelegates
+Depends: qml6-module-qtquick-controls,qml6-module-qtquick-layouts,libkf6i18n6,libkf6notifications6,libqt6concurrent6,libqt6core6t64,libqt6dbus6,libqt6network6,libqt6qml6,libqt6sql6,libqt6widgets6,kio-extras,libqt6pdf6,libqt6pdfquick6,libqt6pdfwidgets6,libqt6webenginecore6,libqt6webenginecore6-bin,libqt6webenginequick6,libqt6webenginewidgets6,mauikit-accounts (>= 4.0.5),mauikit (>= 4.0.5),mauikit-filebrowsing (>= 4.0.5),qml6-module-qtcore,qml6-module-qtquick-effects,qml6-module-qtquick-pdf,qml6-module-qtwebengine,qml6-module-qtwebengine-controlsdelegates
 Description: fiery
  fiery
 CONTROL
